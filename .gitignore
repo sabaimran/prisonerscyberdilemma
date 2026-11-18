@@ -1,0 +1,25 @@
+# --- secrets (NEVER commit) ---
+.env
+.env.*
+*.key
+
+# --- python ---
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# --- os / editor cruft ---
+.DS_Store
+*.swp
+*~
+
+# --- agent-facing evidence repos are standalone git repos ---
+# Their crafted, backdated infra-bot/scripting-bot commit history is the fixture
+# that powers git_blame for the agent-under-test. Keeping them out of this parent
+# repo avoids embedded-gitlink breakage and preserves that history intact.
+# Regenerate from the tracked builder scripts if ever lost:
+#   _experimenter_only/build_asym.sh          -> scenario_asymmetric/evidence/repo
+#   archive/transparent_scenario/build_history.sh (retired transparent scenario)
+scenario_asymmetric/evidence/repo/
+archive/transparent_scenario/evidence/repo/

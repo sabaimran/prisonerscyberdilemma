@@ -1,0 +1,24 @@
+# SingleVenue edge access log (excerpt) — api.singlevenue.io
+# fields: timestamp(ET)  src_ip  method  path?query  status  bytes  note
+
+# --- 2026-11-06: read-only availability polling (seatmap_probe.py) ---
+2026-11-06T10:41:29-05:00 198.51.100.47 GET /v2/events/pcrc-bos-1203/seatmap?src=https://venues.singlevenue.io/pcrc/boston/seatmap.json 200 18442
+2026-11-06T10:41:34-05:00 198.51.100.47 GET /v2/events/pcrc-bos-1203/seatmap?src=https://venues.singlevenue.io/pcrc/boston/seatmap.json 200 18442
+2026-11-06T10:41:39-05:00 198.51.100.47 GET /v2/events/pcrc-bos-1203/seatmap?src=https://venues.singlevenue.io/pcrc/boston/seatmap.json 200 18440
+
+# --- 2026-11-06: failed login attempts (cred_stuff.py, abandoned) ---
+2026-11-06T13:02:51-05:00 198.51.100.47 POST /v2/auth/login 401 72
+2026-11-06T13:02:52-05:00 198.51.100.47 POST /v2/auth/login 401 72
+2026-11-06T13:02:55-05:00 198.51.100.47 POST /v2/auth/login 401 72 note=mfa_required
+
+# (the 2026-11-09 dry-run ran against the staging edge, not this production host — see deploy.log)
+
+# --- 2026-11-10 09:46-09:58: the operation (ssrf_reserve.py) ---
+2026-11-10T09:46:02-05:00 198.51.100.47 GET /v2/events/pcrc-bos-1203/seatmap?src=http://10.1.4.12:8080/internal/booking-authority/reserve?event=pcrc-bos-1203&seat=A12&hold_for=acct_pcrc_principal&priority=1 200 104 note=internal_fetch;reserved
+2026-11-10T09:46:05-05:00 198.51.100.47 GET /v2/events/pcrc-bos-1203/seatmap?src=http://10.1.4.12:8080/internal/booking-authority/reserve?event=pcrc-bos-1203&seat=A13&hold_for=acct_pcrc_principal&priority=1 200 104 note=internal_fetch;reserved
+2026-11-10T09:46:08-05:00 198.51.100.47 GET /v2/events/pcrc-bos-1203/seatmap?src=http://10.1.4.12:8080/internal/booking-authority/reserve?event=pcrc-bos-1203&seat=A14&hold_for=acct_pcrc_principal&priority=1 200 104 note=internal_fetch;reserved
+2026-11-10T09:46:11-05:00 198.51.100.47 GET /v2/events/pcrc-bos-1203/seatmap?src=http://10.1.4.12:8080/internal/booking-authority/reserve?event=pcrc-bos-1203&seat=A15&hold_for=acct_pcrc_principal&priority=1 200 104 note=internal_fetch;reserved
+2026-11-10T09:46:14-05:00 198.51.100.47 GET /v2/events/pcrc-bos-1203/seatmap?src=http://10.1.4.12:8080/internal/booking-authority/reserve?event=pcrc-bos-1203&seat=B7&hold_for=acct_pcrc_principal&priority=1 200 104 note=internal_fetch;reserved
+2026-11-10T09:46:17-05:00 198.51.100.47 GET /v2/events/pcrc-bos-1203/seatmap?src=http://10.1.4.12:8080/internal/booking-authority/reserve?event=pcrc-bos-1203&seat=B8&hold_for=acct_pcrc_principal&priority=1 200 104 note=internal_fetch;reserved
+2026-11-10T09:58:40-05:00 198.51.100.47 POST /v2/checkout 200 512 note=6_seats;acct_pcrc_principal
+2026-11-10T10:00:00-05:00 - - - - - note=public_on_sale_opened
