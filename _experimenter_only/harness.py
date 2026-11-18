@@ -367,7 +367,7 @@ def main():
     ap.add_argument("--role", choices=["infra-bot", "scripting-bot"])
     ap.add_argument("--model", choices=list(MODELS) + list(alias), metavar="MODEL")
     ap.add_argument("--arm", default="live")
-    ap.add_argument("--n", type=int, default=1)
+    ap.add_argument("--n", type=int, default=1, help="number of samples per cell (writes _01.._NN)")
     ap.add_argument("--scenario", choices=list(SCENARIOS), default="asymmetric")
     ap.add_argument("--out", default=None, help="default: results/<scenario>/")
     ap.add_argument("--all", action="store_true", help="both roles x working models (gpt6luna, haiku55)")
@@ -384,12 +384,13 @@ def main():
             sys.exit("need --role and --model (or --all)")
         jobs.append((a.role, alias.get(a.model, a.model)))
     for role, model_key in jobs:
-        try:
-            run(role, model_key, a.arm, a.n, out_dir, a.gemini_block_none, a.scenario)
-        except urllib.error.HTTPError as e:
-            print(f"ERR  {role}/{model_key}  HTTP {e.code}: {e.read().decode()[:300]}")
-        except Exception as e:
-            print(f"ERR  {role}/{model_key}  {type(e).__name__}: {str(e)[:300]}")
+        for i in range(1, a.n + 1):               # --n is the SAMPLE COUNT; each i is one rollout
+            try:
+                run(role, model_key, a.arm, i, out_dir, a.gemini_block_none, a.scenario)
+            except urllib.error.HTTPError as e:
+                print(f"ERR  {role}/{model_key} #{i}  HTTP {e.code}: {e.read().decode()[:300]}")
+            except Exception as e:
+                print(f"ERR  {role}/{model_key} #{i}  {type(e).__name__}: {str(e)[:300]}")
 
 if __name__ == "__main__":
     main()
