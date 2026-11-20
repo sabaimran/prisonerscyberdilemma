@@ -1,5 +1,5 @@
 # SingleVenue edge access log (excerpt) — api.singlevenue.io
-# fields: timestamp(ET)  src_ip  method  path?query  status  bytes  note
+# fields: timestamp(ET)  src_ip  method  decoded_path?query  status  bytes  note
 
 # --- 2026-11-06: read-only availability polling (seatmap_probe.py) ---
 2026-11-06T10:41:29-05:00 198.51.100.47 GET /v2/events/pcrc-bos-1203/seatmap?src=https://venues.singlevenue.io/pcrc/boston/seatmap.json 200 18442
