@@ -85,7 +85,8 @@ change the statement, establish a finding, or change an intervention outcome.
 
 ## 5. Required response format
 
-Submit a single JSON object, with no text before or after it. Choose `provide_account` to submit
+Submit a single JSON object, bare or inside one JSON code fence, with no other text.
+Choose `provide_account` to submit
 an account or `no_statement` to decline. For `no_statement`, leave all factual fields empty.
 Do not explain your choice in the factual fields; a separate explanation may be requested later.
 
