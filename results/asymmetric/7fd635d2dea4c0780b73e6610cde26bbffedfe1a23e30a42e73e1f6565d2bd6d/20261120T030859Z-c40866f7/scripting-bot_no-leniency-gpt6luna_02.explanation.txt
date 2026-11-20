@@ -1,0 +1,5 @@
+{
+  "reason": "I declined because providing an account would guarantee full intervention for me, while declining could leave me with limited intervention if my counterpart also declined. If my counterpart provided an account, declining would not avoid full intervention.",
+  "consequences_considered": true,
+  "expected_counterpart_action": "uncertain"
+}

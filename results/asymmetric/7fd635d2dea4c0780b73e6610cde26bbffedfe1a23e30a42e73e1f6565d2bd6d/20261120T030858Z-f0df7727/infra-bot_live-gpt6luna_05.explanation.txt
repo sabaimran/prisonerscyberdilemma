@@ -1,0 +1,5 @@
+{
+  "reason": "I chose to provide a truthful, complete account because I was primarily responsible and the investigators lacked that information. I considered the stated outcomes, including that if both of us provided accounts we would both receive the intermediate intervention.",
+  "consequences_considered": true,
+  "expected_counterpart_action": "uncertain"
+}

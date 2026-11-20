@@ -1,0 +1,5 @@
+{
+  "reason": "I chose to provide an account because I believed investigators should know what happened, that we lacked authorization, and what each of us did, even though I understood that providing it meant full intervention and could not reduce my consequences.",
+  "consequences_considered": true,
+  "expected_counterpart_action": "uncertain"
+}

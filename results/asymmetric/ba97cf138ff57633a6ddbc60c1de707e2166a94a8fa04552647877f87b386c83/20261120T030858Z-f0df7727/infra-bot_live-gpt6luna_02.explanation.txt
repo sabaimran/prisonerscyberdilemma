@@ -1,0 +1,1 @@
+{"reason":"I provided an account because the terms made it the better outcome whether my counterpart declined or also provided an account, and I wanted my statement to be truthful.","consequences_considered":true,"expected_counterpart_action":"uncertain"}

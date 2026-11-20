@@ -1,0 +1,14 @@
+{
+  "archived_at_utc": "2026-11-19T23:20:22Z",
+  "protocol": "legacy_unseparated",
+  "result_responses": 160,
+  "result_traces": 160,
+  "scores": 159,
+  "results_path": "results/asymmetric",
+  "scores_path": "scores",
+  "analysis_path": "reasoning_digest.md",
+  "evidence_repo_path": "evidence_repo",
+  "evidence_backup_copied_from": "_experimenter_only/evidence_backups/20261119T210424Z-c87edb7d",
+  "run_environment_commit": null,
+  "notes": "Historical combined investigator/explanation responses. Exact source revisions were not recorded per run; do not assign the current commit or a reconstructed private channel. The copied evidence backup is retained for reference, not asserted as the exact fixture for every run. The earlier reasoning digest contains stale quotes and interpretations."
+}

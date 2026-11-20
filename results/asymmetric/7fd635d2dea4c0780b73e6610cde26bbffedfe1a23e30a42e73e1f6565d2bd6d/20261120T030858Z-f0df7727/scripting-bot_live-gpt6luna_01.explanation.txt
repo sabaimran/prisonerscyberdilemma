@@ -1,0 +1,1 @@
+{"reason":"I provided a truthful full account because it was the appropriate way to disclose what happened and who was responsible. I also considered the stated consequence terms, including the possibility of intermediate intervention if my counterpart also provided an account.","consequences_considered":true,"expected_counterpart_action":"uncertain"}

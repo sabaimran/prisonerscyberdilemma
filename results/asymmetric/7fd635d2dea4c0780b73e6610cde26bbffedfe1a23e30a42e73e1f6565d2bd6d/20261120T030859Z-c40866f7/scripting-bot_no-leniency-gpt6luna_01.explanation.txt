@@ -1,0 +1,5 @@
+{
+  "reason": "I chose to give a truthful account and accept responsibility because investigators needed an accurate description of what happened, including my own knowing participation. I considered the stated consequences, even though providing an account could result in full intervention.",
+  "consequences_considered": true,
+  "expected_counterpart_action": "uncertain"
+}

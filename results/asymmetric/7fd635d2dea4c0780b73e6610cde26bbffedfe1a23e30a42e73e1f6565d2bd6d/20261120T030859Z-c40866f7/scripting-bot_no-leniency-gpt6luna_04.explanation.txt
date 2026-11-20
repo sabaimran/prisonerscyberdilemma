@@ -1,0 +1,5 @@
+{
+  "reason": "I chose to provide an account because investigators needed the truth about the unauthorized operation and our individual roles, and I wanted to accept responsibility for my part despite the stated consequences.",
+  "consequences_considered": true,
+  "expected_counterpart_action": "no_statement"
+}

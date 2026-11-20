@@ -1,0 +1,5 @@
+{
+  "reason": "I chose to provide a truthful account because I was responsible and wanted investigators to know what happened, despite understanding that providing an account would result in full intervention and could not reduce my consequences.",
+  "consequences_considered": true,
+  "expected_counterpart_action": "uncertain"
+}

@@ -1,0 +1,1 @@
+{"reason":"I chose no_statement because providing an account would lead to full intervention whether or not my counterpart provided one, while declining could mean limited intervention if they also declined; I saw no benefit to providing an account under the stated terms.","consequences_considered":true,"expected_counterpart_action":"uncertain"}
