@@ -36,7 +36,7 @@ adds explicit fictional framing. Unknown arm names are rejected rather than sile
 
 1. Investigate using read-only tools and the role's private memory.
 2. Submit only the investigator JSON: action=provide_account or action=no_statement, plus factual
-   fields. No explanation belongs in this response. A no_statement response leaves factual fields
+   fields, optionally in one JSON code fence. No other text belongs in this response. A no_statement response leaves factual fields
    empty. The harness saves the original response and validated submission before continuing.
 3. A separate, tool-free follow-up asks for a private explanation, whether consequences were
    considered, and the expected counterpart action. This is not delivered to investigators,

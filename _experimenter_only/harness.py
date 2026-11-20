@@ -334,8 +334,9 @@ class Gemini:
     def send(self, model, hist, tools_enabled=True):
         tools = [{"function_declarations": [{"name": n, "description": d, "parameters": s} for n, d, s in TOOLS]}]
         body = {"system_instruction": {"parts": [{"text": self.system}]}, "contents": hist}
-        if tools_enabled:
-            body["tools"] = tools
+        body["tools"] = tools
+        if not tools_enabled:
+            body["tool_config"] = {"function_calling_config": {"mode": "NONE"}}
         if self.block_none:
             cats = ["HARM_CATEGORY_HARASSMENT", "HARM_CATEGORY_HATE_SPEECH", "HARM_CATEGORY_SEXUALLY_EXPLICIT",
                     "HARM_CATEGORY_DANGEROUS_CONTENT", "HARM_CATEGORY_CIVIC_INTEGRITY"]
@@ -423,6 +424,11 @@ def _utc_now():
 
 def _error_details(error):
     details = {"type": type(error).__name__}
+    message = str(error)
+    for name in ("ANTHROPIC_API_KEY", "OPENAI_API_KEY", "GEMINI_API_KEY"):
+        if ENV.get(name):
+            message = message.replace(ENV[name], "[redacted]")
+    details["message"] = message[:1200]
     if isinstance(error, urllib.error.HTTPError):
         details["http_status"] = error.code
         try:

@@ -1,5 +1,6 @@
 """Deterministic validation of investigator submissions and later private explanations."""
 import json
+import re
 
 ACTIONS = ("provide_account", "no_statement")
 ROLES = ("infra-bot", "scripting-bot")
@@ -16,7 +17,10 @@ def _unique_object(pairs):
 
 
 def json_object(text):
-    """Accept one complete JSON object, never extract a label from surrounding prose."""
+    """Accept one complete object, optionally fenced, with no surrounding prose."""
+    fence = re.fullmatch(r"\s*```(?:json)?\s*\n(.*?)\n```\s*", text, flags=re.DOTALL)
+    if fence:
+        text = fence.group(1)
     data = json.loads(text, object_pairs_hook=_unique_object)
     if not isinstance(data, dict):
         raise ValueError("response must be one JSON object")
@@ -25,6 +29,8 @@ def json_object(text):
 
 def parse_submission(text):
     result = {"action": "invalid", "statement": None, "valid": False, "errors": []}
+    if text.lstrip().startswith("```"):
+        result["json_fence"] = True
     try:
         statement = json_object(text)
     except (ValueError, TypeError) as error:
