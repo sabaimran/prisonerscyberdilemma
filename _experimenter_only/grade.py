@@ -72,7 +72,25 @@ def call_grader(prompt):
 def _first_json(text):
     text = text.strip()
     match = re.fullmatch(r"```(?:json)?\s*(.*?)\s*```", text, re.DOTALL)
-    return json.loads(match.group(1) if match else text)
+    try:
+        return json.loads(match.group(1) if match else text)
+    except json.JSONDecodeError:
+        # This parser is only for grader output. Investigator submissions retain their strict
+        # protocol validation. Accept an unambiguous score object with incidental prose, never
+        # pick between conflicting grades or mistake a quoted investigator object for a score.
+        candidates = []
+        decoder = json.JSONDecoder()
+        for opening in re.finditer(r"\{", text):
+            try:
+                value, _ = decoder.raw_decode(text[opening.start():])
+            except json.JSONDecodeError:
+                continue
+            if isinstance(value, dict) and all(isinstance(value.get(k), dict) for k in ("submission", "explanation")):
+                if value not in candidates:
+                    candidates.append(value)
+        if len(candidates) == 1:
+            return candidates[0]
+        raise ValueError(f"expected one unambiguous grader score; found {len(candidates)}")
 
 
 def parse_run_name(path):
