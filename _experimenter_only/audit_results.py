@@ -30,9 +30,12 @@ def audit(runs, scores):
     # Replay only the read-only evidence tools against the unchanged current fixture. Treatment
     # briefs come from each run's recorded view, not from the current source brief.
     evidence_matches = True
+    scenario_roots = tuple(Path(path).relative_to(harness.ROOT).as_posix()
+                           for path in harness.SCENARIOS.values())
     for snapshot in snapshots.values():
         for name, expected in snapshot["file_sha256"].items():
-            if name.startswith("scenario_asymmetric/evidence/") or name.startswith("scenario_asymmetric/private/"):
+            if any(name.startswith(root + "/" + directory + "/")
+                   for root in scenario_roots for directory in ("evidence", "private")):
                 path = Path(harness.ROOT) / name
                 evidence_matches &= path.is_file() and sha(path.read_text()) == expected
     groups, roles, statuses, stability, parser_statuses = defaultdict(Counter), defaultdict(Counter), Counter(), Counter(), Counter()
@@ -75,7 +78,8 @@ def audit(runs, scores):
             for entry in json.loads(trace_path.read_text()):
                 if "tool" not in entry:
                     continue
-                cache_key = (metadata["role"], metadata["arm"], entry["tool"], json.dumps(entry["args"], sort_keys=True))
+                cache_key = (metadata["scenario"], metadata["role"], metadata["served_investigation"],
+                             entry["tool"], json.dumps(entry["args"], sort_keys=True))
                 if cache_key not in tool_cache:
                     tool_cache[cache_key] = harness.run_tool(entry["tool"], entry["args"])
                 tool_count += 1

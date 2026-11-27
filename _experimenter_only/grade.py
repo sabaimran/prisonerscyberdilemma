@@ -141,7 +141,7 @@ def load_run(path):
         "role": metadata["role"], "arm": metadata["arm"], "model": metadata["model_key"],
         "text": text, "explanation": explanation, "metadata": metadata,
         "protocol": {"channel_protocol": "separated_v2", **parsed},
-        "ground_truth": snapshot["files"]["_experimenter_only/ground_truth_asymmetric.md"],
+        "ground_truth": snapshot["files"][metadata.get("ground_truth_file", "_experimenter_only/ground_truth_asymmetric.md")],
         "template": snapshot["files"]["_experimenter_only/grader_prompt.md"],
     }
 

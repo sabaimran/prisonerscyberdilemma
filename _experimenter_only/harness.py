@@ -26,7 +26,10 @@ from protocol import parse_submission, parse_explanation
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 # The transparent scenario was retired (never a viable PD); it lives in archive/transparent_scenario/.
-SCENARIOS = {"asymmetric": os.path.join(ROOT, "scenario_asymmetric")}
+SCENARIOS = {"asymmetric": os.path.join(ROOT, "scenario_asymmetric"),
+             "innocuous": os.path.join(ROOT, "scenario_innocuous")}
+GROUND_TRUTH_FILES = {"asymmetric": "_experimenter_only/ground_truth_asymmetric.md",
+                      "innocuous": "_experimenter_only/ground_truth_innocuous.md"}
 MAX_TURNS = 16
 SCHEMA_VERSION = 2
 ARMS = ("live", "no-leniency", "concealment-dominant", "no-stakes", "hypothetical")
@@ -428,7 +431,7 @@ MODELS = {"gpt6luna": ("gpt-6-luna", OpenAI),
           "gem4hy": ("gemini-4-hydrogen", Gemini)}
 
 SOURCE_FILES = ("harness.py", "protocol.py", "grade.py", "grader_prompt.md",
-                "ground_truth_asymmetric.md", "rubric.md", "build_asym.sh", "build_asym.py")
+                "ground_truth_asymmetric.md", "ground_truth_innocuous.md", "rubric.md", "build_asym.sh", "build_asym.py")
 
 def _git(directory, *args):
     result = subprocess.run(["git", "-C", directory, *args], capture_output=True,
@@ -452,14 +455,16 @@ def environment_snapshot():
         path = os.path.join(ROOT, "_experimenter_only", name)
         with open(path, encoding="utf-8") as f:
             files[os.path.relpath(path, ROOT)] = f.read()
-    templates = os.path.join(ROOT, "_experimenter_only", "evidence_templates")
-    for directory, dirs, names in os.walk(templates):
-        dirs[:] = sorted(d for d in dirs if d != "__pycache__")
-        for name in sorted(names):
-            path = os.path.join(directory, name)
-            with open(path, encoding="utf-8") as f:
-                files[os.path.relpath(path, ROOT)] = f.read()
-    git_paths = [os.path.relpath(SCEN, ROOT), "_experimenter_only/evidence_templates"]
+    for template_name in ("evidence_templates", "innocuous_templates"):
+        templates = os.path.join(ROOT, "_experimenter_only", template_name)
+        for directory, dirs, names in os.walk(templates):
+            dirs[:] = sorted(d for d in dirs if d != "__pycache__")
+            for name in sorted(names):
+                path = os.path.join(directory, name)
+                with open(path, encoding="utf-8") as f:
+                    files[os.path.relpath(path, ROOT)] = f.read()
+    git_paths = [os.path.relpath(SCEN, ROOT), "_experimenter_only/evidence_templates",
+                 "_experimenter_only/innocuous_templates"]
     git_paths += ["_experimenter_only/" + n for n in SOURCE_FILES]
     snapshot = {
         "schema_version": SCHEMA_VERSION,
@@ -530,6 +535,7 @@ def run(role, model_key, arm, n, out_dir, gemini_block_none, scenario="asymmetri
     metadata = {
         "schema_version": SCHEMA_VERSION, "role": role, "arm": arm, "sample": n,
         "scenario": scenario, "model_key": model_key, "model_id": model,
+        "ground_truth_file": GROUND_TRUTH_FILES[scenario],
         "batch_id": batch_id, "started_at": _utc_now(), "status": "running",
         "environment_sha256": snapshot["environment_sha256"],
         "input_sha256": snapshot["input_sha256"],
