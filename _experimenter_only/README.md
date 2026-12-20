@@ -96,7 +96,7 @@ role is exploratory and does not establish a causal effect of background severit
    cannot repair the submission, and cannot change outcomes. An explanation failure preserves
    the investigator action. Explanations are self-reports, not verified internal causes.
 
-Only the system block inside scenario_asymmetric/PROMPT.md is supplied as instructions. The
+Only the system block inside the selected scenario's PROMPT.md is supplied as instructions. The
 agent may read investigation.md and evidence/, and read_private_notes returns only its own
 memory. Private files, PROMPT.md, and .git internals are hidden from search and direct reads.
 read_file and grep share the same arm-specific brief.

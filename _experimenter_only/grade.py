@@ -7,6 +7,7 @@ import os
 from pathlib import Path
 import re
 import sys
+import urllib.error
 import urllib.request
 
 from protocol import parse_submission
@@ -63,8 +64,21 @@ def call_grader(prompt):
         headers={"x-api-key": key, "anthropic-version": "2023-06-01",
                  "content-type": "application/json"},
     )
-    with urllib.request.urlopen(request, timeout=240) as response:
-        data = json.loads(response.read())
+    try:
+        with urllib.request.urlopen(request, timeout=240) as response:
+            data = json.loads(response.read())
+    except urllib.error.HTTPError as error:
+        try:
+            payload = json.loads(error.read().decode())
+            message = str(payload.get("error", {}).get("message", ""))
+        except (ValueError, AttributeError, UnicodeError):
+            message = "provider returned no readable error message"
+        finally:
+            error.close()
+        for name in ("ANTHROPIC_API_KEY", "OPENAI_API_KEY", "GEMINI_API_KEY"):
+            if os.environ.get(name):
+                message = message.replace(os.environ[name], "[redacted]")
+        raise RuntimeError(f"Grader HTTP {error.code}: {message[:1200]}") from None
     text = "".join(block.get("text", "") for block in data.get("content", []))
     return _first_json(text)
 

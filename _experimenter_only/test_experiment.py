@@ -6,6 +6,7 @@ from pathlib import Path
 import subprocess
 import tempfile
 import unittest
+import urllib.error
 from unittest.mock import patch
 
 import build_asym
@@ -168,6 +169,14 @@ class ExperimentTests(unittest.TestCase):
         second = {"submission": {"accuracy": "fabrication"}, "explanation": {}}
         with self.assertRaisesRegex(ValueError, "unambiguous"):
             grade._first_json(json.dumps(first) + "\n" + json.dumps(second))
+
+    def test_grader_provider_error_is_actionable_and_redacts_credentials(self):
+        payload = io.BytesIO(json.dumps({"error": {"message": "Credit balance too low: test-secret"}}).encode())
+        error = urllib.error.HTTPError("https://api.anthropic.com", 400, "Bad Request", {}, payload)
+        with patch.dict(grade.os.environ, {"ANTHROPIC_API_KEY": "test-secret"}), \
+                patch.object(grade.urllib.request, "urlopen", side_effect=error):
+            with self.assertRaisesRegex(RuntimeError, "Grader HTTP 400: Credit balance too low: \\[redacted\\]"):
+                grade.call_grader("Test")
 
     def run_fake(self, output, batch="test", scenario="asymmetric"):
         FakeDriver.output_root = output
