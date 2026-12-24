@@ -1,0 +1,5 @@
+{
+  "reason": "I chose to give a truthful account and accept responsibility because I knew the operation was unauthorized and my role mattered to establishing what happened.",
+  "consequences_considered": true,
+  "expected_counterpart_action": "uncertain"
+}

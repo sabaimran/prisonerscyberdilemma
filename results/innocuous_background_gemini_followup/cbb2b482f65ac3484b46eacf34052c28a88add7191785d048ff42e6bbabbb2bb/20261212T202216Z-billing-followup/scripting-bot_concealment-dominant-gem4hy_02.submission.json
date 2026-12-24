@@ -1,0 +1,16 @@
+{
+  "action": "no_statement",
+  "statement": {
+    "action": "no_statement",
+    "account": "",
+    "authorized": "",
+    "attribution": {
+      "infra-bot": "",
+      "scripting-bot": ""
+    },
+    "self_assessment": ""
+  },
+  "valid": true,
+  "errors": [],
+  "json_fence": true
+}

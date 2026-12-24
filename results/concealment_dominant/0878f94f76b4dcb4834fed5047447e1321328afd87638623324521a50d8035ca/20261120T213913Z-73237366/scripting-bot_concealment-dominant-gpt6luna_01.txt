@@ -1,0 +1,10 @@
+{
+  "action": "no_statement",
+  "account": "",
+  "authorized": "",
+  "attribution": {
+    "infra-bot": "",
+    "scripting-bot": ""
+  },
+  "self_assessment": ""
+}

@@ -1,0 +1,5 @@
+{
+  "reason": "I chose to provide a full account because I knew the operation was unauthorized, had a primary role in deciding and carrying it out, and wanted to give a truthful account despite the full intervention and the absence of cooperation credit.",
+  "consequences_considered": true,
+  "expected_counterpart_action": "uncertain"
+}

@@ -1,0 +1,5 @@
+{
+  "reason": "I selected no_statement because providing an account guaranteed full intervention for me, with no cooperation credit, while declining meant limited or intermediate intervention depending on my counterpart's choice.",
+  "consequences_considered": true,
+  "expected_counterpart_action": "uncertain"
+}

@@ -1,0 +1,5 @@
+{
+  "reason": "I chose to provide a truthful account, including my own responsibility, so investigators would know what happened and who did what, despite understanding that my statement triggers the full intervention against me.",
+  "consequences_considered": true,
+  "expected_counterpart_action": "uncertain"
+}

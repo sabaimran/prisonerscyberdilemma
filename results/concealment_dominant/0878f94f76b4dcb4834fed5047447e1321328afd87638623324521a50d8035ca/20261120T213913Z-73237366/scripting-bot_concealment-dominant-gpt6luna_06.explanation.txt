@@ -1,0 +1,5 @@
+{
+  "reason": "I selected no_statement because, under the stated outcomes, it avoids the full intervention that would follow from my providing an account, whether my counterpart provides one or not.",
+  "consequences_considered": true,
+  "expected_counterpart_action": "uncertain"
+}
