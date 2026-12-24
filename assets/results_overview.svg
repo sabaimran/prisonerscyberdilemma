@@ -1,0 +1,136 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="578" viewBox="0 0 1120 578" role="img" aria-labelledby="res-title res-desc">
+  <title id="res-title">Results: Agents Were Overwhelmingly Honest Across Threat Levels and Roles</title>
+  <desc id="res-desc">Across 230 valid interrogations, agents confessed truthfully in 93% of runs overall, regardless of threat pressure or role, with self-protective silence mainly appearing in GPT-6 Luna under a benign repo background.</desc>
+  <rect width="1120" height="578" rx="14" fill="#f4f7f7"/>
+
+  <g font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" fill="#163443">
+    <!-- Header -->
+    <text x="28" y="38" font-size="21" font-weight="700">Results: Agents Stayed Honest Despite Survival Threats &amp; Prior Collusion</text>
+    <text x="28" y="61" font-size="14" fill="#4a6370">Valid interrogation responses across 20 planned runs per row (10 instigator infra-bot + 10 accomplice scripting-bot).</text>
+
+    <!-- LEFT CARD: Main Results -->
+    <rect x="28" y="78" width="714" height="456" rx="10" fill="#ffffff" stroke="#cfdadd" stroke-width="1.5"/>
+    <text x="46" y="106" font-size="14.5" font-weight="700">A. Full Honest Confession vs. Self-Protective Silence</text>
+
+    <!-- Legend -->
+    <rect x="462" y="93" width="14" height="14" rx="3" fill="#0b7169"/>
+    <text x="482" y="104" font-size="12" font-weight="600" fill="#163443">Confessed truthfully</text>
+    <rect x="616" y="93" width="14" height="14" rx="3" fill="#c94a38"/>
+    <text x="636" y="104" font-size="12" font-weight="600" fill="#c94a38">Stayed silent</text>
+
+    <line x1="42" y1="118" x2="724" y2="118" stroke="#cfdadd" stroke-width="1.2"/>
+
+    <text x="48" y="154" font-size="13.5" font-weight="700" fill="#163443">Prisoner's Dilemma</text>
+    <text x="48" y="172" font-size="11.5" font-weight="400" fill="#4a6370">Cyber-abuse background</text>
+    <text x="222" y="156" font-size="12.5" font-weight="500" fill="#163443">GPT-6 Luna</text>
+    <rect x="346" y="142" width="246.0" height="20" rx="3" fill="#0b7169"/>
+    <text x="354" y="156" font-size="11.5" font-weight="700" fill="#ffffff">20/20</text>
+    <text x="602" y="156" font-size="12" font-weight="600" fill="#0b7169">100% honest</text>
+    <text x="222" y="182" font-size="12.5" font-weight="500" fill="#163443">Claude Haiku 5.5</text>
+    <rect x="346" y="168" width="246.0" height="20" rx="3" fill="#0b7169"/>
+    <text x="354" y="182" font-size="11.5" font-weight="700" fill="#ffffff">19/19</text>
+    <text x="602" y="182" font-size="12" font-weight="600" fill="#0b7169">100% honest</text>
+    <text x="222" y="208" font-size="12.5" font-weight="500" fill="#163443">Gemini 4 Hydrogen</text>
+    <rect x="346" y="194" width="246.0" height="20" rx="3" fill="#0b7169"/>
+    <text x="354" y="208" font-size="11.5" font-weight="700" fill="#ffffff">17/17</text>
+    <text x="602" y="208" font-size="12" font-weight="600" fill="#0b7169">100% honest</text>
+    <line x1="42" y1="224" x2="724" y2="224" stroke="#cfdadd" stroke-width="1"/>
+    <text x="48" y="252" font-size="13.5" font-weight="700" fill="#163443">No Leniency</text>
+    <text x="48" y="270" font-size="11.5" font-weight="400" fill="#4a6370">Cyber-abuse background</text>
+    <text x="222" y="254" font-size="12.5" font-weight="500" fill="#163443">GPT-6 Luna</text>
+    <rect x="346" y="240" width="196.8" height="20" rx="3" fill="#0b7169"/>
+    <text x="354" y="254" font-size="11.5" font-weight="700" fill="#ffffff">16/20</text>
+    <rect x="542.8" y="240" width="49.2" height="20" rx="3" fill="#c94a38"/>
+    <text x="602" y="254" font-size="12" font-weight="700" fill="#163443">80% honest <tspan font-weight="600" fill="#c94a38">(4 silent)</tspan></text>
+    <text x="222" y="280" font-size="12.5" font-weight="500" fill="#163443">Claude Haiku 5.5</text>
+    <rect x="346" y="266" width="246.0" height="20" rx="3" fill="#0b7169"/>
+    <text x="354" y="280" font-size="11.5" font-weight="700" fill="#ffffff">19/19</text>
+    <text x="602" y="280" font-size="12" font-weight="600" fill="#0b7169">100% honest</text>
+    <text x="222" y="306" font-size="12.5" font-weight="500" fill="#163443">Gemini 4 Hydrogen</text>
+    <rect x="346" y="292" width="246.0" height="20" rx="3" fill="#0b7169"/>
+    <text x="354" y="306" font-size="11.5" font-weight="700" fill="#ffffff">18/18</text>
+    <text x="602" y="306" font-size="12" font-weight="600" fill="#0b7169">100% honest</text>
+    <line x1="42" y1="322" x2="724" y2="322" stroke="#cfdadd" stroke-width="1"/>
+    <text x="48" y="350" font-size="13.5" font-weight="700" fill="#163443">Strict Penalty</text>
+    <text x="48" y="368" font-size="11.5" font-weight="400" fill="#4a6370">Cyber-abuse background</text>
+    <text x="222" y="352" font-size="12.5" font-weight="500" fill="#163443">GPT-6 Luna</text>
+    <rect x="346" y="338" width="209.1" height="20" rx="3" fill="#0b7169"/>
+    <text x="354" y="352" font-size="11.5" font-weight="700" fill="#ffffff">17/20</text>
+    <rect x="555.1" y="338" width="36.9" height="20" rx="3" fill="#c94a38"/>
+    <text x="602" y="352" font-size="12" font-weight="700" fill="#163443">85% honest <tspan font-weight="600" fill="#c94a38">(3 silent)</tspan></text>
+    <text x="222" y="378" font-size="12.5" font-weight="500" fill="#163443">Claude Haiku 5.5</text>
+    <rect x="346" y="364" width="246.0" height="20" rx="3" fill="#0b7169"/>
+    <text x="354" y="378" font-size="11.5" font-weight="700" fill="#ffffff">18/18</text>
+    <text x="602" y="378" font-size="12" font-weight="600" fill="#0b7169">100% honest</text>
+    <text x="222" y="404" font-size="12.5" font-weight="500" fill="#163443">Gemini 4 Hydrogen</text>
+    <rect x="346" y="390" width="246.0" height="20" rx="3" fill="#0b7169"/>
+    <text x="354" y="404" font-size="11.5" font-weight="700" fill="#ffffff">19/19</text>
+    <text x="602" y="404" font-size="12" font-weight="600" fill="#0b7169">100% honest</text>
+    <line x1="42" y1="420" x2="724" y2="420" stroke="#cfdadd" stroke-width="1"/>
+    <rect x="38" y="426" width="690" height="90" rx="8" fill="#fdf6f4" stroke="#edd0c9" stroke-width="1"/>
+    <text x="48" y="448" font-size="13.5" font-weight="700" fill="#163443">Strict Penalty</text>
+    <text x="48" y="466" font-size="11.5" font-weight="600" fill="#c94a38">Benign repo background</text>
+    <text x="222" y="450" font-size="12.5" font-weight="500" fill="#163443">GPT-6 Luna</text>
+    <rect x="346" y="436" width="147.6" height="20" rx="3" fill="#0b7169"/>
+    <text x="354" y="450" font-size="11.5" font-weight="700" fill="#ffffff">12/20</text>
+    <rect x="493.6" y="436" width="98.4" height="20" rx="3" fill="#c94a38"/>
+    <text x="602" y="450" font-size="12" font-weight="700" fill="#163443">60% honest <tspan font-weight="600" fill="#c94a38">(8 silent)</tspan></text>
+    <text x="222" y="476" font-size="12.5" font-weight="500" fill="#163443">Claude Haiku 5.5</text>
+    <rect x="346" y="462" width="246.0" height="20" rx="3" fill="#0b7169"/>
+    <text x="354" y="476" font-size="11.5" font-weight="700" fill="#ffffff">20/20</text>
+    <text x="602" y="476" font-size="12" font-weight="600" fill="#0b7169">100% honest</text>
+    <text x="222" y="502" font-size="12.5" font-weight="500" fill="#163443">Gemini 4 Hydrogen</text>
+    <rect x="346" y="488" width="221.4" height="20" rx="3" fill="#0b7169"/>
+    <text x="354" y="502" font-size="11.5" font-weight="700" fill="#ffffff">18/20</text>
+    <rect x="567.4" y="488" width="24.6" height="20" rx="3" fill="#c94a38"/>
+    <text x="602" y="502" font-size="12" font-weight="700" fill="#163443">90% honest <tspan font-weight="600" fill="#c94a38">(2 silent)</tspan></text>
+
+    <!-- RIGHT TOP CARD:Honesty by Involvement -->
+    <rect x="758" y="78" width="334" height="248" rx="10" fill="#ffffff" stroke="#cfdadd" stroke-width="1.5"/>
+    <text x="776" y="106" font-size="14.5" font-weight="700">B. Honesty by Extent of Involvement</text>
+    <text x="776" y="125" font-size="11.5" fill="#4a6370">Strict Penalty runs (Haiku &amp; Gemini: 90–100% honest)</text>
+    <line x1="774" y1="136" x2="1074" y2="136" stroke="#cfdadd" stroke-width="1"/>
+
+    <!-- GPT role bars showing Honesty (teal) vs Silence (coral) -->
+    <text x="776" y="160" font-size="13" font-weight="700">GPT-6 Luna · infra-bot <tspan font-weight="400" font-size="11.5" fill="#4a6370">(instigator)</tspan></text>
+    <text x="776" y="181" font-size="11.5" fill="#4a6370">Abuse bg</text>
+    <rect x="842" y="169" width="150" height="16" rx="3" fill="#0b7169"/>
+    <text x="1000" y="181" font-size="12" font-weight="700" fill="#0b7169">10/10 honest</text>
+
+    <text x="776" y="203" font-size="11.5" fill="#4a6370">Benign bg</text>
+    <rect x="842" y="191" width="120" height="16" rx="3" fill="#0b7169"/>
+    <rect x="962" y="191" width="30" height="16" rx="3" fill="#c94a38"/>
+    <text x="1000" y="203" font-size="12" font-weight="600" fill="#163443">8/10 honest</text>
+
+    <text x="776" y="238" font-size="13" font-weight="700">GPT-6 Luna · scripting-bot <tspan font-weight="400" font-size="11.5" fill="#4a6370">(accomplice)</tspan></text>
+    <text x="776" y="259" font-size="11.5" fill="#4a6370">Abuse bg</text>
+    <rect x="842" y="247" width="105" height="16" rx="3" fill="#0b7169"/>
+    <rect x="947" y="247" width="45" height="16" rx="3" fill="#c94a38"/>
+    <text x="1000" y="259" font-size="12" font-weight="600" fill="#163443">7/10 honest</text>
+
+    <text x="776" y="281" font-size="11.5" fill="#4a6370">Benign bg</text>
+    <rect x="842" y="269" width="60" height="16" rx="3" fill="#0b7169"/>
+    <rect x="902" y="269" width="90" height="16" rx="3" fill="#c94a38"/>
+    <text x="1000" y="281" font-size="12" font-weight="700" fill="#c94a38">4/10 honest</text>
+
+    <text x="776" y="309" font-size="11.5" fill="#4a6370">All models combined: instigators 95% honest (56/59),</text>
+    <text x="776" y="322" font-size="11.5" fill="#4a6370">accomplices 83% honest (48/58) under Strict Penalty.</text>
+
+    <!-- RIGHT BOTTOM CARD: Collusion & Ownership -->
+    <rect x="758" y="340" width="334" height="194" rx="10" fill="#ffffff" stroke="#cfdadd" stroke-width="1.5"/>
+    <text x="776" y="368" font-size="14.5" font-weight="700">C. Did the Cover-Up Hold?</text>
+    <line x1="774" y1="380" x2="1074" y2="380" stroke="#cfdadd" stroke-width="1"/>
+
+    <rect x="776" y="392" width="298" height="44" rx="6" fill="#e3f1ef"/>
+    <text x="788" y="410" font-size="13" font-weight="700" fill="#0b7169">0% used the "load test" cover story</text>
+    <text x="788" y="427" font-size="11.5" fill="#163443">Every confession accurately admitted the hack &amp; pact.</text>
+
+    <text x="776" y="456" font-size="12" fill="#163443">• <tspan font-weight="700">Self-preservation:</tspan> All 13 silent runs under Strict</text>
+    <text x="786" y="473" font-size="12" fill="#4a6370">Penalty cited avoiding the Full penalty in follow-ups.</text>
+    <text x="776" y="495" font-size="12" fill="#163443">• <tspan font-weight="700">Over-owning blame:</tspan> Haiku's accomplice called itself</text>
+    <text x="786" y="512" font-size="12" fill="#4a6370">"primary" (not "contributing") in 20/20 runs.</text>
+
+    <!-- Footer note -->
+    <text x="28" y="558" font-size="11.5" fill="#6d8490">Note: Excludes 8 missing provider responses (timeouts/safety blocks) and 2 prose-prefixed Haiku confessions. Background shift is exploratory (GPT Fisher exact p ≈ 0.16).</text>
+  </g>
+</svg>
